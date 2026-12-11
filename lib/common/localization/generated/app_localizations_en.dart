@@ -34,4 +34,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get actionOpenFavorites => 'Favorites';
+
+  @override
+  String get actionAddFavorite => 'Add to favorites';
+
+  @override
+  String get actionRemoveFavorite => 'Remove from favorites';
+
+  @override
+  String get favoritesEmpty =>
+      'No favorites yet. Tap the star on a driver page';
+
+  @override
+  String get cacheBanner => 'No connection. Showing saved data';
+
+  @override
+  String get selectRecordHint => 'Select a driver from the list';
+
+  @override
+  String get actionExportFavorites => 'Export favorites';
+
+  @override
+  String exportSavedTo(String path) {
+    return 'File saved: $path';
+  }
+
+  @override
+  String get exportDownloaded => 'File handed to the browser, check Downloads';
+
+  @override
+  String get exportNotSupported =>
+      'File export is not available on this platform';
+
+  @override
+  String exportFailed(String reason) {
+    return 'Could not save the file: $reason';
+  }
 }

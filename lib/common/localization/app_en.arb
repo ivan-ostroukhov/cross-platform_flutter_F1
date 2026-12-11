@@ -8,5 +8,30 @@
   "notFoundTitle": "No drivers found",
   "notFoundSubtitle": "Try another query",
   "errorLoading": "Failed to load data from network",
-  "retry": "Retry"
+  "retry": "Retry",
+  "actionOpenFavorites": "Favorites",
+  "actionAddFavorite": "Add to favorites",
+  "actionRemoveFavorite": "Remove from favorites",
+  "favoritesEmpty": "No favorites yet. Tap the star on a driver page",
+  "cacheBanner": "No connection. Showing saved data",
+  "selectRecordHint": "Select a driver from the list",
+  "actionExportFavorites": "Export favorites",
+  "exportSavedTo": "File saved: {path}",
+  "@exportSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDownloaded": "File handed to the browser, check Downloads",
+  "exportNotSupported": "File export is not available on this platform",
+  "exportFailed": "Could not save the file: {reason}",
+  "@exportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }
