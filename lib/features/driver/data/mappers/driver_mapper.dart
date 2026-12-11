@@ -5,9 +5,12 @@ import '../dto/driver_dto.dart';
 extension DriverStandingDtoMapper on DriverStandingDto {
   DriverModel toDomain({required String teammateId}) {
     final team = constructors.isNotEmpty ? constructors.first.name : 'Unknown Team';
+    final gName = driver.givenName ?? '';
+    final fName = driver.familyName ?? '';
+    final fullName = '$gName $fName'.trim();
     return DriverModel(
       id: driver.driverId,
-      name: '${driver.givenName} ${driver.familyName}',
+      name: fullName.isEmpty ? driver.driverId : fullName,
       permanentNumber: int.tryParse(driver.permanentNumber ?? '') ?? 0,
       teamName: team,
       points: double.tryParse(points)?.round() ?? 0,

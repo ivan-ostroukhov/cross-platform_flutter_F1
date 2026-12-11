@@ -68,16 +68,16 @@ class DriverStandingDto {
 class DriverInfoDto {
   final String driverId;
   final String? permanentNumber;
-  final String givenName;
-  final String familyName;
-  final String nationality;
+  final String? givenName;
+  final String? familyName;
+  final String? nationality;
 
   const DriverInfoDto({
     required this.driverId,
     this.permanentNumber,
-    required this.givenName,
-    required this.familyName,
-    required this.nationality,
+    this.givenName,
+    this.familyName,
+    this.nationality,
   });
 
   factory DriverInfoDto.fromJson(Map<String, dynamic> json) =>

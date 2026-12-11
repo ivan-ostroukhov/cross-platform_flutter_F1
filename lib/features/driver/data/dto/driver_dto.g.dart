@@ -8,49 +8,115 @@ part of 'driver_dto.dart';
 
 ErgastStandingsResponseDto _$ErgastStandingsResponseDtoFromJson(
         Map<String, dynamic> json) =>
-    ErgastStandingsResponseDto(
-      mrData: MrDataDto.fromJson(json['MRData'] as Map<String, dynamic>),
+    $checkedCreate(
+      'ErgastStandingsResponseDto',
+      json,
+      ($checkedConvert) {
+        final val = ErgastStandingsResponseDto(
+          mrData: $checkedConvert(
+              'MRData', (v) => MrDataDto.fromJson(v as Map<String, dynamic>)),
+        );
+        return val;
+      },
+      fieldKeyMap: const {'mrData': 'MRData'},
     );
 
-MrDataDto _$MrDataDtoFromJson(Map<String, dynamic> json) => MrDataDto(
-      standingsTable: StandingsTableDto.fromJson(
-          json['StandingsTable'] as Map<String, dynamic>),
+MrDataDto _$MrDataDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
+      'MrDataDto',
+      json,
+      ($checkedConvert) {
+        final val = MrDataDto(
+          standingsTable: $checkedConvert('StandingsTable',
+              (v) => StandingsTableDto.fromJson(v as Map<String, dynamic>)),
+        );
+        return val;
+      },
+      fieldKeyMap: const {'standingsTable': 'StandingsTable'},
     );
 
 StandingsTableDto _$StandingsTableDtoFromJson(Map<String, dynamic> json) =>
-    StandingsTableDto(
-      standingsLists: (json['StandingsLists'] as List<dynamic>)
-          .map((e) => StandingsListDto.fromJson(e as Map<String, dynamic>))
-          .toList(),
+    $checkedCreate(
+      'StandingsTableDto',
+      json,
+      ($checkedConvert) {
+        final val = StandingsTableDto(
+          standingsLists: $checkedConvert(
+              'StandingsLists',
+              (v) => (v as List<dynamic>)
+                  .map((e) =>
+                      StandingsListDto.fromJson(e as Map<String, dynamic>))
+                  .toList()),
+        );
+        return val;
+      },
+      fieldKeyMap: const {'standingsLists': 'StandingsLists'},
     );
 
 StandingsListDto _$StandingsListDtoFromJson(Map<String, dynamic> json) =>
-    StandingsListDto(
-      driverStandings: (json['DriverStandings'] as List<dynamic>)
-          .map((e) => DriverStandingDto.fromJson(e as Map<String, dynamic>))
-          .toList(),
+    $checkedCreate(
+      'StandingsListDto',
+      json,
+      ($checkedConvert) {
+        final val = StandingsListDto(
+          driverStandings: $checkedConvert(
+              'DriverStandings',
+              (v) => (v as List<dynamic>)
+                  .map((e) =>
+                      DriverStandingDto.fromJson(e as Map<String, dynamic>))
+                  .toList()),
+        );
+        return val;
+      },
+      fieldKeyMap: const {'driverStandings': 'DriverStandings'},
     );
 
 DriverStandingDto _$DriverStandingDtoFromJson(Map<String, dynamic> json) =>
-    DriverStandingDto(
-      points: json['points'] as String,
-      driver: DriverInfoDto.fromJson(json['Driver'] as Map<String, dynamic>),
-      constructors: (json['Constructors'] as List<dynamic>)
-          .map((e) => ConstructorDto.fromJson(e as Map<String, dynamic>))
-          .toList(),
+    $checkedCreate(
+      'DriverStandingDto',
+      json,
+      ($checkedConvert) {
+        final val = DriverStandingDto(
+          points: $checkedConvert('points', (v) => v as String),
+          driver: $checkedConvert('Driver',
+              (v) => DriverInfoDto.fromJson(v as Map<String, dynamic>)),
+          constructors: $checkedConvert(
+              'Constructors',
+              (v) => (v as List<dynamic>)
+                  .map(
+                      (e) => ConstructorDto.fromJson(e as Map<String, dynamic>))
+                  .toList()),
+        );
+        return val;
+      },
+      fieldKeyMap: const {'driver': 'Driver', 'constructors': 'Constructors'},
     );
 
 DriverInfoDto _$DriverInfoDtoFromJson(Map<String, dynamic> json) =>
-    DriverInfoDto(
-      driverId: json['driverId'] as String,
-      permanentNumber: json['permanentNumber'] as String?,
-      givenName: json['givenName'] as String,
-      familyName: json['familyName'] as String,
-      nationality: json['nationality'] as String,
+    $checkedCreate(
+      'DriverInfoDto',
+      json,
+      ($checkedConvert) {
+        final val = DriverInfoDto(
+          driverId: $checkedConvert('driverId', (v) => v as String),
+          permanentNumber:
+              $checkedConvert('permanentNumber', (v) => v as String?),
+          givenName: $checkedConvert('givenName', (v) => v as String?),
+          familyName: $checkedConvert('familyName', (v) => v as String?),
+          nationality: $checkedConvert('nationality', (v) => v as String?),
+        );
+        return val;
+      },
     );
 
 ConstructorDto _$ConstructorDtoFromJson(Map<String, dynamic> json) =>
-    ConstructorDto(
-      constructorId: json['constructorId'] as String,
-      name: json['name'] as String,
+    $checkedCreate(
+      'ConstructorDto',
+      json,
+      ($checkedConvert) {
+        final val = ConstructorDto(
+          constructorId: $checkedConvert('constructorId', (v) => v as String),
+          name: $checkedConvert('name', (v) => v as String),
+        );
+        return val;
+      },
     );

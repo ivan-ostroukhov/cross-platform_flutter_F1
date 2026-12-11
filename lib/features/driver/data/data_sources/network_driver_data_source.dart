@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:json_annotation/json_annotation.dart';
 import '../../../../common/network/load_exception.dart';
 import '../api/driver_api.dart';
 import '../dto/driver_dto.dart';
@@ -19,8 +20,18 @@ class NetworkDriverDataSource implements IDriverDataSource {
       final lists = response.mrData.standingsTable.standingsLists;
       if (lists.isEmpty) return [];
       return lists.first.driverStandings;
+    } on LoadException {
+      rethrow;
     } on DioException catch (e) {
       throw _mapDioException(e);
+    } on CheckedFromJsonException {
+      throw const MalformedResponseLoadException();
+    } on TypeError {
+      throw const MalformedResponseLoadException();
+    } on FormatException {
+      throw const MalformedResponseLoadException();
+    } catch (_) {
+      throw const MalformedResponseLoadException();
     }
   }
 
@@ -33,8 +44,18 @@ class NetworkDriverDataSource implements IDriverDataSource {
         throw const NotFoundLoadException();
       }
       return lists.first.driverStandings.first;
+    } on LoadException {
+      rethrow;
     } on DioException catch (e) {
       throw _mapDioException(e);
+    } on CheckedFromJsonException {
+      throw const MalformedResponseLoadException();
+    } on TypeError {
+      throw const MalformedResponseLoadException();
+    } on FormatException {
+      throw const MalformedResponseLoadException();
+    } catch (_) {
+      throw const MalformedResponseLoadException();
     }
   }
 

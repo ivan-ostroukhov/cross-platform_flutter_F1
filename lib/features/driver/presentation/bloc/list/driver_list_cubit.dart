@@ -16,9 +16,15 @@ class DriverListCubit extends Cubit<DriverListState> {
   Future<void> search(String query) async {
     _lastQuery = query;
     emit(const DriverListLoading());
+
+    if (query.isNotEmpty) {
+      await Future.delayed(const Duration(milliseconds: 300));
+      if (isClosed || query != _lastQuery) return;
+    }
+
     try {
       final result = await _repository.getDrivers(query: query);
-      if (isClosed) return;
+      if (isClosed || query != _lastQuery) return;
 
       if (result.isEmpty) {
         emit(DriverListNotFound(query));
@@ -26,7 +32,7 @@ class DriverListCubit extends Cubit<DriverListState> {
         emit(DriverListLoaded(drivers: result, query: query));
       }
     } on LoadException {
-      if (isClosed) return;
+      if (isClosed || query != _lastQuery) return;
       emit(const DriverListError());
     }
   }

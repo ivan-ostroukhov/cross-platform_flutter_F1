@@ -3,7 +3,6 @@ import '../domain/i_driver_repository.dart';
 import 'dto/driver_dto.dart';
 import 'data_sources/driver_data_source.dart';
 import 'mappers/driver_mapper.dart';
-import '../../../../common/network/load_exception.dart';
 
 class DriverRepository implements IDriverRepository {
   final IDriverDataSource _dataSource;
@@ -21,38 +20,32 @@ class DriverRepository implements IDriverRepository {
     final q = query.trim().toLowerCase();
     return drivers
         .where((d) =>
-    d.name.toLowerCase().contains(q) ||
-        d.teamName.toLowerCase().contains(q))
+            d.name.toLowerCase().contains(q) ||
+            d.teamName.toLowerCase().contains(q))
         .toList();
   }
 
   @override
   Future<DriverModel?> getDriverById(String id) async {
-// Параллельно запрашиваем список сезона и карточку конкретного пилота
     final results = await Future.wait([
+      _dataSource.getDriverById(id),
       _dataSource.getDriverStandings(),
-      _dataSource
-          .getDriverById(id)
-          .then<DriverStandingDto?>((val) => val)
-          .catchError((_) => null),
     ]);
 
-    final standings = results[0] as List<DriverStandingDto>;
-    final specificDto = results[1] as DriverStandingDto?;
+    final specificDto = results[0] as DriverStandingDto;
+    final standingsDtos = results[1] as List<DriverStandingDto>;
 
-    final domainList = standings.toDomainList();
-    final fromList = domainList
-        .where((d) => d.id == id)
-        .firstOrNull;
+    final teamId = specificDto.constructors.isNotEmpty
+        ? specificDto.constructors.first.constructorId
+        : '';
 
-    if (fromList != null) {
-      return fromList;
-    }
+    final teammate = standingsDtos.where((other) =>
+        other.driver.driverId != specificDto.driver.driverId &&
+        other.constructors.isNotEmpty &&
+        other.constructors.first.constructorId == teamId).firstOrNull;
 
-    if (specificDto != null) {
-      return specificDto.toDomain(teammateId: id);
-    }
+    final teammateId = teammate?.driver.driverId ?? specificDto.driver.driverId;
 
-    throw const NotFoundLoadException();
+    return specificDto.toDomain(teammateId: teammateId);
   }
 }

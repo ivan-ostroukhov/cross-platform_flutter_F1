@@ -48,7 +48,6 @@ class DriverListScreen extends StatelessWidget {
               builder: (context, state) {
                 return switch (state) {
                   DriverListLoading() => const Center(child: CircularProgressIndicator()),
-                // ВОТ ЭТА ВЕТКА ДОБАВИЛАСЬ:
                   DriverListError() => Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,

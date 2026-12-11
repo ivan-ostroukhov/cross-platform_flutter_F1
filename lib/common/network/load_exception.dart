@@ -14,3 +14,7 @@ final class ServerLoadException extends LoadException {
 final class NotFoundLoadException extends LoadException {
   const NotFoundLoadException();
 }
+
+final class MalformedResponseLoadException extends LoadException {
+  const MalformedResponseLoadException();
+}
