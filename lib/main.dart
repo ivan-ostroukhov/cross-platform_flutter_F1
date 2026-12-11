@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'app.dart';
+import 'common/settings/settings_storage.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const F1App());
+  final settings = await SettingsStorage.create();
+  runApp(F1App(settings: settings));
 }
