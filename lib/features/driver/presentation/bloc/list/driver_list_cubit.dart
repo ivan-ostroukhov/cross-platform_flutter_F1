@@ -23,13 +23,19 @@ class DriverListCubit extends Cubit<DriverListState> {
     }
 
     try {
-      final result = await _repository.getDrivers(query: query);
+      final page = await _repository.getDrivers(query: query);
       if (isClosed || query != _lastQuery) return;
 
-      if (result.isEmpty) {
+      if (page.items.isEmpty) {
         emit(DriverListNotFound(query));
       } else {
-        emit(DriverListLoaded(drivers: result, query: query));
+        emit(
+          DriverListLoaded(
+            drivers: page.items,
+            query: query,
+            isFromCache: page.fromCache,
+          ),
+        );
       }
     } on LoadException {
       if (isClosed || query != _lastQuery) return;

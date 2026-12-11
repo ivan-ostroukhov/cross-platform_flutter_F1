@@ -63,9 +63,13 @@ class NetworkDriverDataSource implements IDriverDataSource {
     if (e.response?.statusCode == 404) {
       return const NotFoundLoadException();
     }
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.type == DioExceptionType.sendTimeout) {
+      return const TimeoutLoadException();
+    }
     if (e.type == DioExceptionType.connectionError ||
-        e.type == DioExceptionType.connectionTimeout ||
-        e.type == DioExceptionType.receiveTimeout) {
+        (e.type == DioExceptionType.unknown && e.response == null)) {
       return const NetworkLoadException();
     }
     return ServerLoadException(e.response?.statusCode);

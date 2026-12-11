@@ -11,7 +11,13 @@ final class DriverListLoading extends DriverListState {
 final class DriverListLoaded extends DriverListState {
   final List<DriverModel> drivers;
   final String query;
-  const DriverListLoaded({required this.drivers, this.query = ''});
+  final bool isFromCache;
+
+  const DriverListLoaded({
+    required this.drivers,
+    this.query = '',
+    this.isFromCache = false,
+  });
 }
 
 final class DriverListNotFound extends DriverListState {

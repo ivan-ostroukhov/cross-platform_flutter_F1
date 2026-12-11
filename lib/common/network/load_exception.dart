@@ -6,6 +6,10 @@ final class NetworkLoadException extends LoadException {
   const NetworkLoadException();
 }
 
+final class TimeoutLoadException extends LoadException {
+  const TimeoutLoadException();
+}
+
 final class ServerLoadException extends LoadException {
   final int? statusCode;
   const ServerLoadException([this.statusCode]);
