@@ -151,6 +151,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @actionOpenFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get actionOpenFavorites;
+
+  /// No description provided for @actionAddFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get actionAddFavorite;
+
+  /// No description provided for @actionRemoveFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get actionRemoveFavorite;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet. Tap the star on a driver page'**
+  String get favoritesEmpty;
+
+  /// No description provided for @cacheBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Showing saved data'**
+  String get cacheBanner;
+
+  /// No description provided for @selectRecordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a driver from the list'**
+  String get selectRecordHint;
+
+  /// No description provided for @actionExportFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Export favorites'**
+  String get actionExportFavorites;
+
+  /// No description provided for @exportSavedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved: {path}'**
+  String exportSavedTo(String path);
+
+  /// No description provided for @exportDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'File handed to the browser, check Downloads'**
+  String get exportDownloaded;
+
+  /// No description provided for @exportNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'File export is not available on this platform'**
+  String get exportNotSupported;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the file: {reason}'**
+  String exportFailed(String reason);
 }
 
 class _AppLocalizationsDelegate

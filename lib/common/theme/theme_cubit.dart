@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../settings/settings_storage.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {
-  ThemeCubit() : super(ThemeMode.dark);
+  ThemeCubit(this._settings) : super(_settings.themeMode);
+
+  final SettingsStorage _settings;
 
   void toggleTheme() {
-    emit(state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+    final next = state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    emit(next);
+    _settings.setThemeMode(next);
   }
 }
